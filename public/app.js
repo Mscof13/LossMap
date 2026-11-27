@@ -1,23 +1,46 @@
 async function loadStations() {
-        const response = await fetch('/api/stations');
-        const stations = await response.json();
-        
-        const element = document.getElementById('stations')
-        for (const s of stations) {
-            const response = await fetch(`/api/monthly_losses/${s.id}`);
-            const losses = await response.json();
+    const response = await fetch('/api/stations');
+    const stations = await response.json();
 
-            const x = losses[losses.length - 1].loss_percentage;
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                    'July', 'August', 'September', 'October', 'November', 'December'];
 
-            let color;
-            if (x < 8) {
+    const element = document.getElementById('stations');
+
+    const map = L.map('map').setView([stations[0].lat, stations[0].lng], 14);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    for (const s of stations) {
+        const response = await fetch(`/api/monthly_losses/${s.id}`);
+        const losses = await response.json();
+
+        const lastMonthLoss = losses[losses.length - 1].loss_percentage;
+
+        let color;
+        if (lastMonthLoss < 8) {
             color = 'green';
-            } else if (x < 12) {
+        } else if (lastMonthLoss < 12) {
             color = 'orange';
-            } else {
+        } else {
             color = 'red';
-            }
-            element.innerHTML += `<li style="color: ${color}">${s.name}</li>`;
         }
+        element.innerHTML += `<li style="color: ${color}">${s.name}</li>`;
+        L.circleMarker([s.lat, s.lng], { color: `${color}`, radius: 12 })
+            .addTo(map)
+            .bindPopup(`${s.name}: ${lastMonthLoss}% loss for ${monthNames[losses[losses.length-1].month - 1]} ${losses[losses.length-1].year}.`)
+            .on('click', async () => {
+                const details = document.getElementById(`details`);
+                const response1 = await fetch(`/api/stations/${s.id}/consumers`);
+                const consumers = await response1.json();
+
+                details.innerHTML = `<h1>${s.name}</h1>`;
+                for (const c of consumers) {
+                    details.innerHTML += `<li>${c.name}</li>`;
+                }
+            });
     }
-    loadStations();
+}
+loadStations();
