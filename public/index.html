@@ -5,15 +5,18 @@
     <meta charset="UTF-8">
     <title>My App</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="app.js" defer></script>
 </head>
 <body>
-    <h1>Nebojša</h1>
-    <p>My app will be about power control in electrical energy systems</p>
+    <h1>LossMap</h1>
+    <p>Locates electricity theft by comparing what each transformer station sends out with what its customers' meters record.</p>
     <ul id="stations"></ul>
-    <div id="map" style="height: 500px;"></div>
-    <div id="details"></div>
+    <div class="layout">
+        <div id="map"></div>
+        <div id="details"></div>
+    </div>
 </body>
 </html>

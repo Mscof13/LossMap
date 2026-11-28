@@ -18,7 +18,7 @@ async function loadStations() {
 
     const element = document.getElementById('stations');
 
-    const map = L.map('map').setView([stations[0].lat, stations[0].lng], 14);
+    const map = L.map('map').setView([stations[0].lat, stations[0].lng], 15);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
@@ -64,8 +64,7 @@ async function loadStations() {
         const values = losses.map(l => l.loss_percentage);
         const labels = losses.map(l => `${l.month}/${l.year}`);
         sentence = verdict(color, anyDrop);
-
-        element.innerHTML += `<li style="color: ${color}">${s.name}</li>`;
+        details.innerHTML = `<p class="starting_message">Click a station on the map to see details</p>`;
         L.circleMarker([s.lat, s.lng], { color: `${color}`, radius: 12 })
             .addTo(map)
             .bindPopup(`${s.name}: ${lastMonthLoss}% loss for ${monthNames[losses[losses.length - 1].month - 1]} ${losses[losses.length - 1].year}.` + `<br>${sentence}`)
@@ -80,15 +79,20 @@ async function loadStations() {
                     } else {
                         detColor = 'green';
                     }
-                    details.innerHTML += `<li style="color: ${detColor}">${d.name}: ${change.toFixed(1)}%</li>`;
-                    new Chart(document.getElementById('chart'), {
-                        type: 'line',
-                        data: {
-                            labels: labels,
-                            datasets: [{ label: 'Loss %', data: values }]
-                        }
-                    });
+                    details.innerHTML += `<li class="${detColor}">${d.name}: ${change.toFixed(1)}%</li>`;
                 }
+                new Chart(document.getElementById('chart'), {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{ label: 'Loss %', data: values }]
+                    },
+                    options: {
+                        scales: {
+                            y: { min: 0, suggestedMax: 25 }
+                        }
+                    }
+                });
             });
     }
 }

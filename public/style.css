@@ -1,0 +1,12 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0 40px;
+}
+.red    { color: #c0392b; }
+.orange { color: #e67e22; }
+.green  { color: #27ae60; }
+
+.layout  { display: flex; gap: 20px; }
+#map     { flex: 2; height: 500px; }
+#details { flex: 1; }
+.starting_message {font-style: italic; text-align: center;}
