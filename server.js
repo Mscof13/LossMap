@@ -57,5 +57,20 @@ app.get('/api/monthly_losses/:id', (req, res) => {
     res.json(rows);
 })
 
+app.get('/api/stations/:id/drops', (req, res) => {
+    const T = db.prepare('SELECT MAX(year*12 + month) AS T FROM consumption').get().T;
+
+    const rows = db.prepare(`
+        SELECT a.id, a.name,
+            SUM(CASE WHEN b.year*12 + b.month BETWEEN @T - 2  AND @T      THEN b.consumption ELSE 0 END) AS recent,
+            SUM(CASE WHEN b.year*12 + b.month BETWEEN @T - 14 AND @T - 12 THEN b.consumption ELSE 0 END) AS last_year
+        FROM consumers AS a
+        JOIN consumption AS b ON a.id = b.consumer_id
+        WHERE a.station_id = @id
+        GROUP BY a.id
+    `).all({ T: T, id: req.params.id });
+
+    res.json(rows);
+});
 
 app.listen(3000, () => console.log('Server running on port 3000'));
