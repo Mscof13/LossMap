@@ -1,18 +1,21 @@
 {
   "name": "my-app",
   "version": "1.0.0",
-  "description": "",
+  "description": "LossMap: locates electricity theft by comparing what each transformer station sends out with what its customers' meters record",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "build": "node build.js",
+    "start": "node build.js && node server.js"
+  },
+  "engines": {
+    "node": "24.x"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Mscof13/my-app.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["electricity", "non-technical losses", "energy balance", "sqlite", "express"],
+  "author": "Nebojša",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {

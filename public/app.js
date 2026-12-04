@@ -3,6 +3,13 @@ const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
 
 const details = document.getElementById('details');
 
+// Text from the database goes into HTML only through esc(): it turns < > & " ' into
+// harmless characters, so a "name" like <img onerror=...> is shown as text, never run as code.
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
 // 12.34 → '12.3', null → '–'
 function fmt(x) {
     return x === null ? '–' : x.toFixed(1);
@@ -59,7 +66,7 @@ function showStation(st) {
     const { s, balance, drops, color, sentence } = st;
 
     // 1) all HTML first
-    let html = `<h2>${s.name}</h2><p>${sentence}</p>`;
+    let html = `<h2>${esc(s.name)}</h2><p>${sentence}</p>`;
     if (color !== 'gray') html += '<canvas id="chart"></canvas>';
     // Houses sorted from the biggest drop, so suspects are at the top
     const sorted = [...drops].sort((a, b) => (a.change ?? 0) - (b.change ?? 0));
@@ -67,7 +74,7 @@ function showStation(st) {
     for (const d of sorted) {
         const change = d.change === null ? 'no data' : `${fmt(d.change)}%`;
         html += `<li class="house ${d.color}" data-id="${d.id}">
-                    <span class="name">${d.name}</span>
+                    <span class="name">${esc(d.name)}</span>
                     <span class="change">${change}</span>
                  </li>`;
     }
@@ -131,11 +138,11 @@ async function showHouse(d, st) {
     const tariff = house.tariff === 'two_rate' ? 'two-rate (VT/NT)' : 'single-rate';
 
     let html = `
-        <p><a href="#" id="back" class="back">← back to ${st.s.name}</a></p>
-        <h2>${house.name}</h2>
-        <p>${house.address} · ED ${house.ed_number}<br>
-           ${house.category}, ${tariff} meter, heating: ${house.heating_type ?? 'unknown'}<br>
-           Customer since ${house.customer_since}</p>
+        <p><a href="#" id="back" class="back">← back to ${esc(st.s.name)}</a></p>
+        <h2>${esc(house.name)}</h2>
+        <p>${esc(house.address)} · ED ${esc(house.ed_number)}<br>
+           ${esc(house.category)}, ${tariff} meter, heating: ${esc(house.heating_type ?? 'unknown')}<br>
+           Customer since ${esc(house.customer_since)}</p>
         <p class="${d.color}">Last 3 months vs a year earlier: <b>${change}</b>
            (${Math.round(d.recent)} vs ${Math.round(d.last_year)} kWh)</p>
         <canvas id="chart"></canvas>`;
@@ -144,7 +151,7 @@ async function showHouse(d, st) {
     }
     html += '<h3>Inspections</h3>';
     html += inspections.length
-        ? '<ul class="inspections">' + inspections.map(i => `<li>${i.inspected_on}: ${i.result}${i.note ? ' – ' + i.note : ''}</li>`).join('') + '</ul>'
+        ? '<ul class="inspections">' + inspections.map(i => `<li>${esc(i.inspected_on)}: ${esc(i.result)}${i.note ? ' – ' + esc(i.note) : ''}</li>`).join('') + '</ul>'
         : '<p>No inspections on record.</p>';
     details.innerHTML = html;
 
@@ -228,8 +235,8 @@ async function loadStations() {
         const sentence = last ? verdict(color, anyDrop) : 'Not enough data yet for a balance.';
         const when = last ? `${monthNames[last.month - 1]} ${last.year}` : '';
         const popup = color === 'gray'
-            ? `<b>${s.name}</b><br>${sentence}`
-            : `<b>${s.name}</b>: ${fmt(last.loss_3m)}% loss over the last 3 months ` +
+            ? `<b>${esc(s.name)}</b><br>${sentence}`
+            : `<b>${esc(s.name)}</b>: ${fmt(last.loss_3m)}% loss over the last 3 months ` +
               `(${fmt(last.loss_pct)}% in ${when}).<br>${sentence}`;
 
         const st = { s, balance, drops, color, sentence };

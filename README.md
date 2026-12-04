@@ -189,4 +189,4 @@ The Import page is at `/import.html`. It describes every file format and offers 
 
 ## Author
 
-Nebojša _[surname]_ · _[email]_ · _[LinkedIn]_
+Nebojša Todorović · nesatodorovic9@gmail.com

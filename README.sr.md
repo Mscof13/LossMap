@@ -189,4 +189,4 @@ Stranica za uvoz je na `/import.html`. Na njoj je opisan svaki format fajla, uz 
 
 ## Autor
 
-Nebojša _[prezime]_ · _[email]_ · _[LinkedIn]_
+Nebojša Todorović · nesatodorovic9@gmail.com
