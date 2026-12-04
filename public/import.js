@@ -1,13 +1,21 @@
 // The Import page: recognise CSV files, upload them in the right order, rebuild the results.
 
-let FORMATS = [];          // file formats, loaded from the server
+let FORMATS = [];
+let enabled = false;       // is import switched on on this server?          // file formats, loaded from the server
 let queue = [];            // files waiting to be imported: { file, text, format, rows, status, result }
 
 const queueList = document.getElementById('queue');
 const importBtn = document.getElementById('importBtn');
 const clearBtn = document.getElementById('clearBtn');
 const summary = document.getElementById('summary');
+const adminKey = document.getElementById('adminKey');   // kept only in the page, never saved
 
+
+// Text from files (names, error messages that quote cells) goes into HTML only through esc()
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
 
 // ---------------------------------------------------------------------
 // Format descriptions and templates
@@ -89,13 +97,13 @@ function renderQueue() {
         else status = '<span class="red">✗ not imported</span>';
 
         const errors = q.result && !q.result.ok
-            ? `<ul class="errors">${q.result.errors.map(e => `<li>${e}</li>`).join('')}</ul>` : '';
+            ? `<ul class="errors">${q.result.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
         const warnings = q.result && q.result.warnings && q.result.warnings.length
-            ? `<ul class="errors muted">${q.result.warnings.map(w => `<li>${w}</li>`).join('')}</ul>` : '';
-        return `<li><b>${q.file.name}</b> ${status}${errors}${warnings}</li>`;
+            ? `<ul class="errors muted">${q.result.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : '';
+        return `<li><b>${esc(q.file.name)}</b> ${status}${errors}${warnings}</li>`;
     }).join('');
 
-    importBtn.disabled = !queue.some(q => q.format && q.status === 'waiting');
+    importBtn.disabled = !enabled || !queue.some(q => q.format && q.status === 'waiting');
     clearBtn.hidden = queue.length === 0;
 }
 
@@ -118,7 +126,7 @@ async function importAll() {
         renderQueue();
         const response = await fetch(`/api/import/${q.format.type}`, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/csv' },
+            headers: { 'Content-Type': 'text/csv', 'X-Admin-Key': adminKey.value },
             body: q.text,
         });
         q.result = await response.json();
@@ -130,7 +138,7 @@ async function importAll() {
     // Recalculate monthly consumption and station balances once, at the end
     if (imported > 0) {
         summary.innerHTML = '<p class="muted">Recalculating monthly consumption and station balances…</p>';
-        const r = await (await fetch('/api/rebuild', { method: 'POST' })).json();
+        const r = await (await fetch('/api/rebuild', { method: 'POST', headers: { 'X-Admin-Key': adminKey.value } })).json();
         summary.innerHTML = `<p class="green">✓ Done. ${r.monthlyRows} house-months and ${r.balanceRows} station-months recalculated.
                              <a href="index.html">Open the map →</a></p>`;
     }
@@ -155,5 +163,11 @@ clearBtn.addEventListener('click', () => { queue = []; summary.innerHTML = ''; r
 async function init() {
     FORMATS = await (await fetch('/api/import/formats')).json();
     renderFormats();
+    enabled = (await (await fetch('/api/import/status')).json()).enabled;
+    if (!enabled) {
+        document.getElementById('importStatus').textContent =
+            'Import is switched off on this server. This is a read-only demo.';
+        adminKey.disabled = true;
+    }
 }
 init();

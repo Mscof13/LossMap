@@ -104,3 +104,13 @@ body {
 .cols th, .cols td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #e5e8eb; vertical-align: top; }
 .cols th { background: #f6f7f8; }
 .ref { color: #7f8c8d; }
+
+/* Admin key field on the Import page */
+.adminkey input {
+    margin-left: 8px;
+    padding: 6px 10px;
+    border: 1px solid #b8c2cc;
+    border-radius: 6px;
+    font-size: 1em;
+}
+.adminkey span { margin-left: 12px; }

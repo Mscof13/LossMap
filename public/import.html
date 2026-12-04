@@ -17,6 +17,11 @@
     <p>Upload CSV files exported from the utility's systems. The file type is recognised from its first row
        (the column names), and the files are imported in the right order automatically.</p>
 
+    <p class="adminkey">
+        <label>Admin key <input type="password" id="adminKey" autocomplete="off"></label>
+        <span id="importStatus" class="muted"></span>
+    </p>
+
     <div id="drop" class="dropzone">
         <p>Drag CSV files here, or
            <label class="filebtn">choose files<input type="file" id="files" accept=".csv,text/csv" multiple hidden></label>
