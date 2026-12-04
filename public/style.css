@@ -10,3 +10,97 @@ body {
 #map     { flex: 2; height: 500px; }
 #details { flex: 1; }
 .starting_message {font-style: italic; text-align: center;}
+/* ---------- details panel ---------- */
+.gray { color: #7f8c8d; }
+.note { color: #7f8c8d; font-size: 0.9em; }
+.hint { font-size: 0.6em; font-weight: normal; color: #7f8c8d; margin-left: 6px; }
+
+/* House list: each house is a clickable row */
+.houses { list-style: none; padding: 0; margin: 8px 0; }
+
+.house {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    background: #f6f7f8;
+    border-left: 4px solid currentColor;   /* stripe in the house's color (red/orange/green) */
+    border-radius: 6px;
+    cursor: pointer;                       /* the hand cursor */
+    transition: background 0.15s, transform 0.15s;
+}
+.house:hover { background: #e9ecef; transform: translateX(3px); }
+.house .name { color: #2c3e50; }
+.house .change { margin-left: auto; font-weight: bold; }   /* pushes the % to the right */
+.house::after { content: '›'; color: #aab; margin-left: 10px; font-size: 1.2em; }
+
+/* "← back" as a small button */
+.back {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f6f7f8;
+    color: #2c3e50;
+    text-decoration: none;
+}
+.back:hover { background: #e9ecef; }
+
+/* ---------- navigation (both pages) ---------- */
+.topnav { display: flex; gap: 6px; margin: 16px 0 0; }
+.topnav a {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #2c3e50;
+    text-decoration: none;
+}
+.topnav a:hover { background: #f0f2f4; }
+.topnav a.active { background: #2c3e50; color: white; }
+
+/* ---------- import page ---------- */
+.muted { color: #7f8c8d; }
+
+.dropzone {
+    border: 2px dashed #b8c2cc;
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+    color: #5d6d7e;
+    background: #fafbfc;
+    transition: background 0.15s, border-color 0.15s;
+}
+.dropzone.over { background: #eaf4ff; border-color: #3498db; }
+.filebtn { color: #2980b9; text-decoration: underline; cursor: pointer; }
+
+.queue { list-style: none; padding: 0; }
+.queue > li {
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    background: #f6f7f8;
+    border-radius: 6px;
+}
+.queue > li b { margin-right: 8px; }
+.errors { margin: 6px 0 0; font-size: 0.9em; color: #c0392b; }
+
+.btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #2c3e50;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+.btn:hover { background: #1a252f; }
+.btn:disabled { background: #b8c2cc; cursor: default; }
+.btn.secondary { background: #ecf0f1; color: #2c3e50; }
+.btn.secondary:hover { background: #dfe4e6; }
+.btn.small { padding: 5px 12px; font-size: 0.9em; }
+
+.rules { color: #5d6d7e; line-height: 1.6; }
+
+.format { margin: 24px 0; }
+.format h3 code { font-weight: normal; color: #7f8c8d; margin-left: 6px; }
+.cols { border-collapse: collapse; width: 100%; margin: 8px 0 10px; font-size: 0.92em; }
+.cols th, .cols td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #e5e8eb; vertical-align: top; }
+.cols th { background: #f6f7f8; }
+.ref { color: #7f8c8d; }

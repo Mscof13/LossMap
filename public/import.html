@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LossMap – Import data</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="import.js" defer></script>
+</head>
+<body>
+    <nav class="topnav">
+        <a href="index.html">Map</a>
+        <a href="import.html" class="active">Import data</a>
+    </nav>
+
+    <h1>Import data</h1>
+    <p>Upload CSV files exported from the utility's systems. The file type is recognised from its first row
+       (the column names), and the files are imported in the right order automatically.</p>
+
+    <div id="drop" class="dropzone">
+        <p>Drag CSV files here, or
+           <label class="filebtn">choose files<input type="file" id="files" accept=".csv,text/csv" multiple hidden></label>
+        </p>
+    </div>
+
+    <ul id="queue" class="queue"></ul>
+    <p>
+        <button id="importBtn" class="btn" disabled>Import</button>
+        <button id="clearBtn" class="btn secondary" hidden>Clear list</button>
+    </p>
+    <div id="summary"></div>
+
+    <h2>File formats</h2>
+    <ul class="rules">
+        <li>UTF-8 text, first row = column names (in any order). Separator: comma, or semicolon as Excel saves it with Serbian settings.</li>
+        <li>Dates as <code>YYYY-MM-DD</code>, decimal numbers with a dot or a comma.</li>
+        <li>Importing the same file twice is safe: existing rows are updated, not duplicated.</li>
+        <li>An empty cell never erases a value that's already in the database.</li>
+        <li>If any row has an error, nothing from that file is saved, and you get a list of the problems.</li>
+    </ul>
+    <div id="formats"></div>
+</body>
+</html>
